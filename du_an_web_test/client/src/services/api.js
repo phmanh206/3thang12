@@ -77,9 +77,66 @@ export const getOrders = async () => {
     return response.data;
 };
 
+export const getOrderById = async (orderId) => {
+    const response = await api.get(`/orders/${encodeURIComponent(orderId)}`);
+    if (response.status === 404) throw response.data || { message: 'Không tìm thấy đơn hàng.' };
+    if (response.status !== 200) throw response.data || { message: 'Lỗi khi tải đơn hàng.' };
+    return response.data;
+};
+
+export const updateOrder = async (orderId, data) => {
+    const response = await api.patch(`/orders/${encodeURIComponent(orderId)}`, data);
+    if (response.status !== 200) throw response.data || { message: 'Lỗi khi cập nhật đơn hàng.' };
+    return response.data;
+};
+
+export const updateOrderStatus = async (orderId, status) => {
+    const response = await api.patch(`/orders/${encodeURIComponent(orderId)}/status`, { status });
+    if (response.status !== 200) throw response.data || { message: 'Lỗi khi cập nhật trạng thái đơn hàng.' };
+    return response.data;
+};
+
+export const deleteOrder = async (orderId) => {
+    const response = await api.delete(`/orders/${encodeURIComponent(orderId)}`);
+    if (response.status !== 200) throw response.data || { message: 'Lỗi khi xóa đơn hàng.' };
+    return response.data;
+};
+
 export const getSalaries = async () => {
     const response = await api.get('/salaries');
     if (response.status !== 200) throw response.data || { message: 'Lỗi tải bảng lương.' };
+    return response.data;
+};
+
+export const getSalary = async (salaryId) => {
+    const response = await api.get(`/salaries/${encodeURIComponent(salaryId)}`);
+    if (response.status === 404) throw response.data || { message: 'Không tìm thấy bảng lương.' };
+    if (response.status !== 200) throw response.data || { message: 'Lỗi khi tải bảng lương.' };
+    return response.data;
+};
+
+export const deleteSalary = async (salaryId) => {
+    const response = await api.delete(`/salaries/${encodeURIComponent(salaryId)}`);
+    if (response.status !== 200) throw response.data || { message: 'Lỗi khi xóa bảng lương.' };
+    return response.data;
+};
+
+export const calculateSalaries = async (month) => {
+    // month: 'YYYY-MM'
+    const response = await api.post('/salaries/calculate', { month });
+    if (response.status !== 200) throw response.data || { message: 'Lỗi khi tính lương.' };
+    return response.data;
+};
+
+export const paySalary = async (salaryId) => {
+    const response = await api.patch(`/salaries/${encodeURIComponent(salaryId)}/pay`);
+    if (response.status !== 200) throw response.data || { message: 'Lỗi khi cập nhật trạng thái trả lương.' };
+    return response.data;
+};
+
+export const patchSalary = async (salaryId, data) => {
+    const response = await api.patch(`/salaries/${encodeURIComponent(salaryId)}`, data);
+    if (response.status !== 200) throw response.data || { message: 'Lỗi khi cập nhật bảng lương.' };
     return response.data;
 };
 
